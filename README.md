@@ -11,6 +11,8 @@ A modular implementation of Group 17's proposed spectrogram CNN experiment. Ever
 ```bash
 python --version
 python -m pip install -r requirements.txt
+pip install streamlit
+python -m streamlit run app.py
 ```
 
 PyCharm's notebook support or a local Jupyter server must be enabled. Select the same Python environment as your notebook kernel. Open the first .ipynb under notebooks/ and run each cell.
@@ -84,6 +86,7 @@ RF_Interference_PyCharm/
 ├── run_pipeline.py
 ├── README.md
 ├── VALIDATION.md
+├── app.py # to to run the frontend side of the project
 ├── notebooks/
 │   ├── 00_environment_setup.ipynb
 │   ├── 01_dataset_generation.ipynb
