@@ -1,0 +1,7 @@
+,Noise only,Wi-Fi only,Bluetooth only,Wi-Fi + Bluetooth
+train,40,40,40,40
+validation,10,10,10,10
+test,20,20,20,20
+grid,162,162,162,162
+train_single,40,40,40,40
+validation_single,10,10,10,10

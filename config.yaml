@@ -1,0 +1,41 @@
+# Start in quick mode on your laptop. Switch to full for real experiments.
+profile: quick
+# False stores reproducible signal manifests and 4 real generated I/Q samples.
+# True also writes every raw I/Q capture (~4 GB for full mode).
+store_raw_iq: false
+seed: 2026
+train_seeds: [42]
+signal:
+  sample_rate: 20000000
+  duration_ms: 2
+  stft_size: 256
+  stft_overlap: 128
+  image_size: 128
+  # Fixed dB reference: complex AWGN average power = 1.
+  db_min: -18
+  db_max: 48
+dataset:
+  train: 4000
+  validation: 800
+  test: 1200
+  grid_per_class: 8
+  # These held-out power values are deliberately absent from mixed training.
+  train_snr_db: [-10, 0, 10, 15, 20, 30]
+  train_sir_db: [-20, -10, 0, 10, 20]
+  test_snr_db: [-10, -5, 0, 5, 10, 15, 20, 25, 30]
+  test_sir_db: [-20, -15, -10, -5, 0, 5, 10, 15, 20]
+  single_snr_db: 15
+training:
+  epochs: 30
+  patience: 5
+  batch_size: 128
+  learning_rate: 0.001
+  transfer_learning_rate: 0.0003
+  num_workers: 0
+  pretrained: true
+  freeze_transfer_backbone: true
+  single_snr_experiment: true
+  augmentation_ablation: false
+  shift_pixels: 4
+  svm: true
+  bootstrap_repeats: 1000
